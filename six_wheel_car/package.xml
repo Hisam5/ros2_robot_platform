@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypelayout="1.0"?>
+<package format="3">
+  <name>six_wheel_car</name>
+  <version>0.0.0</version>
+  <description>Six wheel skid-steer robot simulation</description>
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  
+  <!-- Gazebo dependencies -->
+  <depend>gazebo_ros</depend>
+  <depend>gazebo_plugins</depend>
+  <depend>gazebo_ros2_control</depend>
+  
+  <!-- URDF and robot state -->
+  <depend>robot_state_publisher</depend>
+  <depend>joint_state_publisher</depend>
+  
+  <!-- ROS 2 Control dependencies -->
+  <depend>controller_manager</depend>
+  <depend>joint_state_broadcaster</depend>
+  <depend>ros2_control</depend>
+  <depend>ros2_controllers</depend>
+  <depend>diff_drive_controller</depend>
+  
+  <depend>hardware_interface</depend>
+
+  <!-- Xacro for URDF -->
+  <depend>xacro</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+    <gazebo_ros gazebo_media_path="${prefix}"/>
+  </export>
+</package>

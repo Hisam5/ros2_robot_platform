@@ -1,0 +1,5 @@
+[console_scripts]
+drawCircle = robot_controller2.draw_circle:main
+pose_subscriber = robot_controller2.pose_subscriber:main
+test_node = robot_controller2.first_node:main
+

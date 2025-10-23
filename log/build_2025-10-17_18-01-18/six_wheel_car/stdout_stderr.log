@@ -1,0 +1,37 @@
+running egg_info
+creating ../build/six_wheel_car/six_wheel_car.egg-info
+writing ../build/six_wheel_car/six_wheel_car.egg-info/PKG-INFO
+writing dependency_links to ../build/six_wheel_car/six_wheel_car.egg-info/dependency_links.txt
+writing entry points to ../build/six_wheel_car/six_wheel_car.egg-info/entry_points.txt
+writing requirements to ../build/six_wheel_car/six_wheel_car.egg-info/requires.txt
+writing top-level names to ../build/six_wheel_car/six_wheel_car.egg-info/top_level.txt
+writing manifest file '../build/six_wheel_car/six_wheel_car.egg-info/SOURCES.txt'
+reading manifest file '../build/six_wheel_car/six_wheel_car.egg-info/SOURCES.txt'
+writing manifest file '../build/six_wheel_car/six_wheel_car.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/hesham/ros2_ws/src/build/six_wheel_car/build
+creating /home/hesham/ros2_ws/src/build/six_wheel_car/build/lib
+creating /home/hesham/ros2_ws/src/build/six_wheel_car/build/lib/six_wheel_car
+copying six_wheel_car/__init__.py -> /home/hesham/ros2_ws/src/build/six_wheel_car/build/lib/six_wheel_car
+running install
+running install_lib
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/lib/python3.10/site-packages/six_wheel_car
+copying /home/hesham/ros2_ws/src/build/six_wheel_car/build/lib/six_wheel_car/__init__.py -> /home/hesham/ros2_ws/src/install/six_wheel_car/lib/python3.10/site-packages/six_wheel_car
+byte-compiling /home/hesham/ros2_ws/src/install/six_wheel_car/lib/python3.10/site-packages/six_wheel_car/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/ament_index
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/ament_index/resource_index
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/ament_index/resource_index/packages
+copying resource/six_wheel_car -> /home/hesham/ros2_ws/src/install/six_wheel_car/share/ament_index/resource_index/packages
+copying package.xml -> /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/launch
+copying launch/six_wheel_sim.launch.py -> /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/launch
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/config
+copying config/six_wheel_car_controllers.yaml -> /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/config
+creating /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/description
+copying description/six_wheel_car.urdf.xacro -> /home/hesham/ros2_ws/src/install/six_wheel_car/share/six_wheel_car/description
+running install_egg_info
+Copying ../build/six_wheel_car/six_wheel_car.egg-info to /home/hesham/ros2_ws/src/install/six_wheel_car/lib/python3.10/site-packages/six_wheel_car-0.0.0-py3.10.egg-info
+running install_scripts
+writing list of installed files to '/home/hesham/ros2_ws/src/build/six_wheel_car/install.log'

@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<robot name="six_wheel_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- =============================== PROPERTIES ================================ -->
+  <xacro:property name="M_PI" value="3.1415926535897931" />
+  <xacro:property name="wheel_radius" value="0.1" />
+  <xacro:property name="wheel_thickness" value="0.05" />
+  <xacro:property name="chassis_length" value="0.75" />
+  <xacro:property name="chassis_width" value="0.5" />
+  <xacro:property name="chassis_height" value="0.1" />
+  <xacro:property name="chassis_mass" value="10.0" /> 
+  <xacro:property name="wheel_mass" value="1.0" />
+  <xacro:property name="wheel_lateral_offset" value="${chassis_width/2 + wheel_thickness/2 + 0.01}" />
+  <xacro:property name="front_rear_offset" value="${chassis_length/2 - 0.1}" />
+  <xacro:property name="middle_offset" value="0.0" />
+
+  <!-- Inertia calculation macros -->
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0"
+             iyy="${m*(3*r*r + h*h)/12}" iyz="0"
+             izz="${m*r*r/2}" />
+  </xacro:macro>
+
+  <xacro:macro name="box_inertia" params="m l w h">
+    <inertia ixx="${m*(w*w + h*h)/12}" ixy="0" ixz="0"
+             iyy="${m*(l*l + h*h)/12}" iyz="0"
+             izz="${m*(l*l + w*w)/12}" />
+  </xacro:macro>
+
+  <!-- =============================== WHEEL MACRO ================================ -->
+  <xacro:macro name="wheel" params="prefix parent joint_name is_right_side xyz">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
+        </geometry>
+        <material name="Black">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <xacro:cylinder_inertia m="${wheel_mass}" r="${wheel_radius}" h="${wheel_thickness}"/>
+      </inertial>
+    </link>
+
+    <joint name="${joint_name}" type="continuous">
+      <parent link="${parent}"/>
+      <child link="${prefix}_wheel_link"/>
+      <axis xyz="0 ${is_right_side * -1} 0"/>
+      <origin xyz="${xyz}" rpy="${M_PI/2} 0 0"/>
+    </joint>
+
+    <!-- Gazebo physics properties for the wheel -->
+    <gazebo reference="${prefix}_wheel_link">
+      <material>Gazebo/Grey</material>
+      <mu1>0.8</mu1>
+      <mu2>0.8</mu2>
+      <kp>1000000.0</kp>
+      <kd>10.0</kd>
+    </gazebo>
+
+    <!-- ROS 2 Control hardware interface -->
+    <ros2_control name="${prefix}_wheel_controller" type="system">
+      <hardware>
+        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      </hardware>
+      <joint name="${joint_name}">
+        <command_interface name="velocity">
+          <param name="min">-10</param>
+          <param name="max">10</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+      </joint>
+    </ros2_control>
+  </xacro:macro>
+
+  <!-- =============================== BASE LINK (CHASSIS) ================================ -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="Blue">
+        <color rgba="0.0 0.0 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+      <mass value="${chassis_mass}"/>
+      <xacro:box_inertia m="${chassis_mass}" l="${chassis_length}" w="${chassis_width}" h="${chassis_height}"/>
+    </inertial>
+  </link>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <!-- =============================== WHEEL INSTANCES ================================ -->
+  <xacro:property name="z_pos" value="-0.05"/>
+
+  <!-- LEFT SIDE WHEELS (is_right_side="0") -->
+  <xacro:wheel prefix="front_left" parent="base_link" joint_name="front_left_wheel_joint" is_right_side="0"
+               xyz="${front_rear_offset} ${wheel_lateral_offset} ${z_pos}"/>
+  <xacro:wheel prefix="middle_left" parent="base_link" joint_name="middle_left_wheel_joint" is_right_side="0"
+               xyz="${middle_offset} ${wheel_lateral_offset} ${z_pos}"/>
+  <xacro:wheel prefix="rear_left" parent="base_link" joint_name="rear_left_wheel_joint" is_right_side="0"
+               xyz="${-front_rear_offset} ${wheel_lateral_offset} ${z_pos}"/>
+
+  <!-- RIGHT SIDE WHEELS (is_right_side="1") -->
+  <xacro:wheel prefix="front_right" parent="base_link" joint_name="front_right_wheel_joint" is_right_side="1"
+               xyz="${front_rear_offset} ${-wheel_lateral_offset} ${z_pos}"/>
+  <xacro:wheel prefix="middle_right" parent="base_link" joint_name="middle_right_wheel_joint" is_right_side="1"
+               xyz="${middle_offset} ${-wheel_lateral_offset} ${z_pos}"/>
+  <xacro:wheel prefix="rear_right" parent="base_link" joint_name="rear_right_wheel_joint" is_right_side="1"
+               xyz="${-front_rear_offset} ${-wheel_lateral_offset} ${z_pos}"/>
+
+</robot>

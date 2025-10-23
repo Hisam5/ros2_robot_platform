@@ -1,0 +1,46 @@
+# Controller configuration for the 6-wheel skid-steer robot
+controller_manager:
+  ros__parameters:
+    update_rate: 30 # Controller refresh rate in Hz
+
+    # Define the skid_steer_controller which handles the kinematics
+    skid_steer_controller:
+      type: "diff_drive_controller/SkidSteerController"
+
+skid_steer_controller:
+  ros__parameters:
+    # Kinematics Configuration: Group the 6 joints into Left and Right sides
+    # These names MUST match the joint_name attributes in the XACRO file
+    left_wheel_names:
+      - front_left_wheel_joint
+      - middle_left_wheel_joint
+      - rear_left_wheel_joint
+    right_wheel_names:
+      - front_right_wheel_joint
+      - middle_right_wheel_joint
+      - rear_right_wheel_joint
+
+    # Wheel Geometry parameters
+    wheel_radius: 0.1             # Matches the XACRO definition
+    wheel_separation: 0.56        # Distance between the center of the left and right wheel lines
+
+    # Velocity limits for smooth operation and stability
+    wheel_cmd_vel_timeout: 0.5
+
+    # Linear and Angular velocity limits
+    linear:
+      x:
+        has_velocity_limits: true
+        max_velocity: 1.0   # Max linear speed (m/s)
+        has_acceleration_limits: true
+        max_acceleration: 3.0 # Max linear acceleration (m/s^2)
+    angular:
+      z:
+        has_velocity_limits: true
+        max_velocity: 1.5   # Max angular speed (rad/s)
+        has_acceleration_limits: true
+        max_acceleration: 5.0 # Max angular acceleration (rad/s^2)
+
+    # Command Topic and Publishing Rate
+    cmd_vel_timeout: 0.5
+    publish_rate: 50.0 # How often to publish controller state and odometry

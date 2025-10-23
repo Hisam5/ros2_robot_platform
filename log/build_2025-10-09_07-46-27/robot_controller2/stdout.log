@@ -1,0 +1,19 @@
+running develop
+running egg_info
+writing robot_controller2.egg-info/PKG-INFO
+writing dependency_links to robot_controller2.egg-info/dependency_links.txt
+writing entry points to robot_controller2.egg-info/entry_points.txt
+writing requirements to robot_controller2.egg-info/requires.txt
+writing top-level names to robot_controller2.egg-info/top_level.txt
+reading manifest file 'robot_controller2.egg-info/SOURCES.txt'
+writing manifest file 'robot_controller2.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/hesham/ros2_ws/src/install/robot_controller2/lib/python3.10/site-packages/robot-controller2.egg-link (link to .)
+Installing drawCircle script to /home/hesham/ros2_ws/src/install/robot_controller2/lib/robot_controller2
+Installing pose_subscriber script to /home/hesham/ros2_ws/src/install/robot_controller2/lib/robot_controller2
+Installing test_node script to /home/hesham/ros2_ws/src/install/robot_controller2/lib/robot_controller2
+
+Installed /home/hesham/ros2_ws/src/build/robot_controller2
+running symlink_data
+symbolically linking /home/hesham/ros2_ws/src/build/robot_controller2/resource/robot_controller2 -> /home/hesham/ros2_ws/src/install/robot_controller2/share/ament_index/resource_index/packages
+symbolically linking /home/hesham/ros2_ws/src/build/robot_controller2/package.xml -> /home/hesham/ros2_ws/src/install/robot_controller2/share/robot_controller2
